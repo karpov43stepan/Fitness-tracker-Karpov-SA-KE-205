@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: linear-gradient(135deg, #e0f7e9 0%, #b2ebf2 100%);
+  min-height: 100vh;
+}
+
+.header-container {
+  border-radius: 30px;
+  box-shadow: 3px 3px 8px #0003;
+  margin: 10px 30px;
+  background: linear-gradient(90deg, #2e7d32 0%, #0288d1 100%);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.header-container h1 {
+  margin: 0;
+  padding: 20px;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.header-container .user-panel {
+  margin: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  color: white;
+}
+
+.header-container .user-panel .user-login {
+  color: white;
+}
+
+.base-button.primary {
+  background-color: #4caf50;
+  color: white;
+}
+
+.base-button.success {
+  background-color: #66bb6a;
+  color: white;
+}
+
+.item-table th {
+  background-color: #c8e6c9;
+  color: #1b5e20;
+  font-weight: bold;
+}
+
+.item-table tbody tr.selected {
+  background-color: #a5d6a7;
+  box-shadow: inset 3px 0 0 #2e7d32;
+}
+
+.footer-container {
+  background: #2e7d32;
+  color: white;
+}
+
+.footer-container h5 {
+  color: white;
+}

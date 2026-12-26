@@ -1,0 +1,918 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "",
+    "title": "standard public schema",
+    "version": "16.6"
+  },
+  "host": "127.0.0.1:3000",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "consumes": [
+    "application/json",
+    "application/vnd.pgrst.object+json;nulls=stripped",
+    "application/vnd.pgrst.object+json",
+    "text/csv"
+  ],
+  "produces": [
+    "application/json",
+    "application/vnd.pgrst.object+json;nulls=stripped",
+    "application/vnd.pgrst.object+json",
+    "text/csv"
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "produces": [
+          "application/openapi+json",
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "OpenAPI description (this document)",
+        "tags": [
+          "Introspection"
+        ]
+      }
+    },
+    "/goal_categories": {
+      "get": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/rowFilter.goal_categories.id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.goal_categories.name"
+          },
+          {
+            "$ref": "#/parameters/select"
+          },
+          {
+            "$ref": "#/parameters/order"
+          },
+          {
+            "$ref": "#/parameters/range"
+          },
+          {
+            "$ref": "#/parameters/rangeUnit"
+          },
+          {
+            "$ref": "#/parameters/offset"
+          },
+          {
+            "$ref": "#/parameters/limit"
+          },
+          {
+            "$ref": "#/parameters/preferCount"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "items": {
+                "$ref": "#/definitions/goal_categories"
+              },
+              "type": "array"
+            }
+          },
+          "206": {
+            "description": "Partial Content"
+          }
+        },
+        "summary": "Справочник типов целей фитнес-трекера",
+        "tags": [
+          "goal_categories"
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/body.goal_categories"
+          },
+          {
+            "$ref": "#/parameters/select"
+          },
+          {
+            "$ref": "#/parameters/preferPost"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        },
+        "summary": "Справочник типов целей фитнес-трекера",
+        "tags": [
+          "goal_categories"
+        ]
+      },
+      "delete": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/rowFilter.goal_categories.id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.goal_categories.name"
+          },
+          {
+            "$ref": "#/parameters/preferReturn"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "summary": "Справочник типов целей фитнес-трекера",
+        "tags": [
+          "goal_categories"
+        ]
+      },
+      "patch": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/rowFilter.goal_categories.id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.goal_categories.name"
+          },
+          {
+            "$ref": "#/parameters/body.goal_categories"
+          },
+          {
+            "$ref": "#/parameters/preferReturn"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "summary": "Справочник типов целей фитнес-трекера",
+        "tags": [
+          "goal_categories"
+        ]
+      }
+    },
+    "/daily_metrics": {
+      "get": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.activity_type_id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.metric_date"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.steps"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.calories"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.sleep_seconds"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.avg_pulse"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.goal_category_id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.goal_target"
+          },
+          {
+            "$ref": "#/parameters/select"
+          },
+          {
+            "$ref": "#/parameters/order"
+          },
+          {
+            "$ref": "#/parameters/range"
+          },
+          {
+            "$ref": "#/parameters/rangeUnit"
+          },
+          {
+            "$ref": "#/parameters/offset"
+          },
+          {
+            "$ref": "#/parameters/limit"
+          },
+          {
+            "$ref": "#/parameters/preferCount"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "items": {
+                "$ref": "#/definitions/daily_metrics"
+              },
+              "type": "array"
+            }
+          },
+          "206": {
+            "description": "Partial Content"
+          }
+        },
+        "summary": "Ежедневные метрики фитнес-трекера",
+        "tags": [
+          "daily_metrics"
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/body.daily_metrics"
+          },
+          {
+            "$ref": "#/parameters/select"
+          },
+          {
+            "$ref": "#/parameters/preferPost"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        },
+        "summary": "Ежедневные метрики фитнес-трекера",
+        "tags": [
+          "daily_metrics"
+        ]
+      },
+      "delete": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.activity_type_id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.metric_date"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.steps"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.calories"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.sleep_seconds"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.avg_pulse"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.goal_category_id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.goal_target"
+          },
+          {
+            "$ref": "#/parameters/preferReturn"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "summary": "Ежедневные метрики фитнес-трекера",
+        "tags": [
+          "daily_metrics"
+        ]
+      },
+      "patch": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.activity_type_id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.metric_date"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.steps"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.calories"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.sleep_seconds"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.avg_pulse"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.goal_category_id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.daily_metrics.goal_target"
+          },
+          {
+            "$ref": "#/parameters/body.daily_metrics"
+          },
+          {
+            "$ref": "#/parameters/preferReturn"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "summary": "Ежедневные метрики фитнес-трекера",
+        "tags": [
+          "daily_metrics"
+        ]
+      }
+    },
+    "/activity_types": {
+      "get": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/rowFilter.activity_types.id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.activity_types.name"
+          },
+          {
+            "$ref": "#/parameters/select"
+          },
+          {
+            "$ref": "#/parameters/order"
+          },
+          {
+            "$ref": "#/parameters/range"
+          },
+          {
+            "$ref": "#/parameters/rangeUnit"
+          },
+          {
+            "$ref": "#/parameters/offset"
+          },
+          {
+            "$ref": "#/parameters/limit"
+          },
+          {
+            "$ref": "#/parameters/preferCount"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "items": {
+                "$ref": "#/definitions/activity_types"
+              },
+              "type": "array"
+            }
+          },
+          "206": {
+            "description": "Partial Content"
+          }
+        },
+        "summary": "Справочник типов физической активности",
+        "tags": [
+          "activity_types"
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/body.activity_types"
+          },
+          {
+            "$ref": "#/parameters/select"
+          },
+          {
+            "$ref": "#/parameters/preferPost"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        },
+        "summary": "Справочник типов физической активности",
+        "tags": [
+          "activity_types"
+        ]
+      },
+      "delete": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/rowFilter.activity_types.id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.activity_types.name"
+          },
+          {
+            "$ref": "#/parameters/preferReturn"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "summary": "Справочник типов физической активности",
+        "tags": [
+          "activity_types"
+        ]
+      },
+      "patch": {
+        "parameters": [
+          {
+            "$ref": "#/parameters/rowFilter.activity_types.id"
+          },
+          {
+            "$ref": "#/parameters/rowFilter.activity_types.name"
+          },
+          {
+            "$ref": "#/parameters/body.activity_types"
+          },
+          {
+            "$ref": "#/parameters/preferReturn"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "summary": "Справочник типов физической активности",
+        "tags": [
+          "activity_types"
+        ]
+      }
+    },
+    "/rpc/check_pulse_safety": {
+      "post": {
+        "parameters": [
+          {
+            "in": "body",
+            "name": "args",
+            "required": true,
+            "schema": {
+              "description": "Проверка безопасности пульса (формула: 220 - возраст)",
+              "properties": {
+                "p_birth_date": {
+                  "format": "date",
+                  "type": "string"
+                },
+                "p_pulse": {
+                  "format": "int32",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "p_birth_date",
+                "p_pulse"
+              ],
+              "type": "object"
+            }
+          },
+          {
+            "$ref": "#/parameters/preferParams"
+          }
+        ],
+        "produces": [
+          "application/json",
+          "application/vnd.pgrst.object+json;nulls=stripped",
+          "application/vnd.pgrst.object+json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Проверка безопасности пульса (формула: 220 - возраст)",
+        "tags": [
+          "(rpc) check_pulse_safety"
+        ]
+      }
+    },
+    "/rpc/login": {
+      "post": {
+        "parameters": [
+          {
+            "in": "body",
+            "name": "args",
+            "required": true,
+            "schema": {
+              "properties": {
+                "password": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "username": {
+                  "format": "text",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "username",
+                "password"
+              ],
+              "type": "object"
+            }
+          },
+          {
+            "$ref": "#/parameters/preferParams"
+          }
+        ],
+        "produces": [
+          "application/json",
+          "application/vnd.pgrst.object+json;nulls=stripped",
+          "application/vnd.pgrst.object+json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "(rpc) login"
+        ]
+      }
+    },
+    "/rpc/me": {
+      "post": {
+        "parameters": [
+          {
+            "in": "body",
+            "name": "args",
+            "required": true,
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "$ref": "#/parameters/preferParams"
+          }
+        ],
+        "produces": [
+          "application/json",
+          "application/vnd.pgrst.object+json;nulls=stripped",
+          "application/vnd.pgrst.object+json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "(rpc) me"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "goal_categories": {
+      "description": "Справочник типов целей фитнес-трекера",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "description": "Note:\nThis is a Primary Key.\u003Cpk/\u003E",
+          "format": "int32",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Наименование цели",
+          "format": "character varying",
+          "maxLength": 64,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "daily_metrics": {
+      "description": "Ежедневные метрики фитнес-трекера",
+      "required": [
+        "id",
+        "activity_type_id",
+        "metric_date",
+        "steps",
+        "calories",
+        "sleep_seconds",
+        "avg_pulse"
+      ],
+      "properties": {
+        "id": {
+          "description": "Note:\nThis is a Primary Key.\u003Cpk/\u003E",
+          "format": "int32",
+          "type": "integer"
+        },
+        "activity_type_id": {
+          "description": "Тип активности (FK на activity_types)\n\nNote:\nThis is a Foreign Key to `activity_types.id`.\u003Cfk table='activity_types' column='id'/\u003E",
+          "format": "int32",
+          "type": "integer"
+        },
+        "metric_date": {
+          "description": "Дата метрики",
+          "format": "date",
+          "type": "string"
+        },
+        "steps": {
+          "description": "Количество шагов",
+          "format": "int32",
+          "type": "integer"
+        },
+        "calories": {
+          "description": "Сожженные калории",
+          "format": "int32",
+          "type": "integer"
+        },
+        "sleep_seconds": {
+          "description": "Продолжительность сна в секундах",
+          "format": "int32",
+          "type": "integer"
+        },
+        "avg_pulse": {
+          "description": "Средний пульс за день",
+          "format": "int32",
+          "type": "integer"
+        },
+        "goal_category_id": {
+          "description": "Цель дня (FK на goal_categories)\n\nNote:\nThis is a Foreign Key to `goal_categories.id`.\u003Cfk table='goal_categories' column='id'/\u003E",
+          "format": "int32",
+          "type": "integer"
+        },
+        "goal_target": {
+          "description": "Целевое значение (например, 10000 шагов)",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "activity_types": {
+      "description": "Справочник типов физической активности",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "description": "Note:\nThis is a Primary Key.\u003Cpk/\u003E",
+          "format": "int32",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Наименование активности",
+          "format": "character varying",
+          "maxLength": 64,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "parameters": {
+    "preferParams": {
+      "name": "Prefer",
+      "description": "Preference",
+      "required": false,
+      "in": "header",
+      "type": "string"
+    },
+    "preferReturn": {
+      "name": "Prefer",
+      "description": "Preference",
+      "required": false,
+      "enum": [
+        "return=representation",
+        "return=minimal",
+        "return=none"
+      ],
+      "in": "header",
+      "type": "string"
+    },
+    "preferCount": {
+      "name": "Prefer",
+      "description": "Preference",
+      "required": false,
+      "enum": [
+        "count=none"
+      ],
+      "in": "header",
+      "type": "string"
+    },
+    "preferPost": {
+      "name": "Prefer",
+      "description": "Preference",
+      "required": false,
+      "enum": [
+        "return=representation",
+        "return=minimal",
+        "return=none",
+        "resolution=ignore-duplicates",
+        "resolution=merge-duplicates"
+      ],
+      "in": "header",
+      "type": "string"
+    },
+    "select": {
+      "name": "select",
+      "description": "Filtering Columns",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "on_conflict": {
+      "name": "on_conflict",
+      "description": "On Conflict",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "order": {
+      "name": "order",
+      "description": "Ordering",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "range": {
+      "name": "Range",
+      "description": "Limiting and Pagination",
+      "required": false,
+      "in": "header",
+      "type": "string"
+    },
+    "rangeUnit": {
+      "name": "Range-Unit",
+      "description": "Limiting and Pagination",
+      "required": false,
+      "default": "items",
+      "in": "header",
+      "type": "string"
+    },
+    "offset": {
+      "name": "offset",
+      "description": "Limiting and Pagination",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "limit": {
+      "name": "limit",
+      "description": "Limiting and Pagination",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "body.goal_categories": {
+      "name": "goal_categories",
+      "description": "goal_categories",
+      "required": false,
+      "in": "body",
+      "schema": {
+        "$ref": "#/definitions/goal_categories"
+      }
+    },
+    "rowFilter.goal_categories.id": {
+      "name": "id",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "rowFilter.goal_categories.name": {
+      "name": "name",
+      "description": "Наименование цели",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "body.daily_metrics": {
+      "name": "daily_metrics",
+      "description": "daily_metrics",
+      "required": false,
+      "in": "body",
+      "schema": {
+        "$ref": "#/definitions/daily_metrics"
+      }
+    },
+    "rowFilter.daily_metrics.id": {
+      "name": "id",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "rowFilter.daily_metrics.activity_type_id": {
+      "name": "activity_type_id",
+      "description": "Тип активности (FK на activity_types)",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "rowFilter.daily_metrics.metric_date": {
+      "name": "metric_date",
+      "description": "Дата метрики",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "rowFilter.daily_metrics.steps": {
+      "name": "steps",
+      "description": "Количество шагов",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "rowFilter.daily_metrics.calories": {
+      "name": "calories",
+      "description": "Сожженные калории",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "rowFilter.daily_metrics.sleep_seconds": {
+      "name": "sleep_seconds",
+      "description": "Продолжительность сна в секундах",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "rowFilter.daily_metrics.avg_pulse": {
+      "name": "avg_pulse",
+      "description": "Средний пульс за день",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "rowFilter.daily_metrics.goal_category_id": {
+      "name": "goal_category_id",
+      "description": "Цель дня (FK на goal_categories)",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "rowFilter.daily_metrics.goal_target": {
+      "name": "goal_target",
+      "description": "Целевое значение (например, 10000 шагов)",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "body.activity_types": {
+      "name": "activity_types",
+      "description": "activity_types",
+      "required": false,
+      "in": "body",
+      "schema": {
+        "$ref": "#/definitions/activity_types"
+      }
+    },
+    "rowFilter.activity_types.id": {
+      "name": "id",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    },
+    "rowFilter.activity_types.name": {
+      "name": "name",
+      "description": "Наименование активности",
+      "required": false,
+      "in": "query",
+      "type": "string"
+    }
+  },
+  "securityDefinitions": {
+    "JWT": {
+      "description": "Add the token prepending \"Bearer \" (without quotes) to it",
+      "in": "header",
+      "name": "Authorization",
+      "type": "apiKey"
+    }
+  },
+  "security": [
+    {
+      "JWT": []
+    }
+  ],
+  "externalDocs": {
+    "description": "PostgREST Documentation",
+    "url": "https://postgrest.org/en/v16/references/api.html"
+  }
+}
